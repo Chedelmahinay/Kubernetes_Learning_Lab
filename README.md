@@ -1,8 +1,8 @@
-# Kubernetes Learning Lab (Started December 2026)
+# Kubernetes Learning Lab: Dec 2026
 
 This is an Ongoing Repo about my progress in learning Kubernetes and container orchestration through practical exercises and small projects.
 
-My end-goal is to apply this in IoT projects and gain skills+experience in deploying, managing, and troubleshooting containerized applications. 
+My end goal is to apply this in IoT projects and gain skills+experience in deploying, managing, and troubleshooting containerized applications. 
 
 ## Development Environment
 
@@ -37,5 +37,3 @@ My end-goal is to apply this in IoT projects and gain skills+experience in deplo
 ## Future Project
 
 Develop and deploy a containerized IoT monitoring system incorporating sensor data, MQTT communication, data storage, and visualization.
-
-**Started:** December 2026
