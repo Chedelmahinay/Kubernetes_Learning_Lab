@@ -1,128 +1,93 @@
-\# Day 3 - Services and Networking
+# Day 3 - Services and Networking
 
+## Objective
 
+Understand how Kubernetes handles internal and external communication using Services.
 
-\## Objective
+## Environment
 
+- Windows 11
+- Docker Desktop
+- Minikube
+- kubectl
+- Existing NGINX Deployment (3 replicas)
 
+## Experiments
 
-Understand how Kubernetes handles communication between Pods and how applications can be accessed from outside the cluster.
-
-
-
-\## Environment
-
-
-
-\- Windows 11
-
-\- Docker Desktop
-
-\- Minikube
-
-\- kubectl
-
-\- Existing NGINX deployment with 3 replicas
-
-
-
-\## Experiments
-
-
-
-\### ClusterIP
-
-
+### 1. ClusterIP
 
 Created a ClusterIP Service and tested internal communication using a temporary BusyBox Pod.
 
+Initially, the Service had no endpoints because its selector did not match the Pod labels. Fixed this by updating the selector to `app: nginx-demo`.
 
+### 2. Service and Self-Healing
 
-Initially, the Service had no endpoints because its selector did not match the Pod labels. Fixed this by checking the existing labels and updating the Service YAML.
+Deleted one of the NGINX Pods to observe how the Service handles Pod replacement.
 
+| Parameter | Before | After |
+|---|---|---|
+| Pod IP | 10.244.0.5 | 10.244.0.7 |
+| Service IP | 10.108.129.126 | 10.108.129.126 |
+| Replicas | 3 | 3 |
 
+The Service automatically updated its endpoints. Internal communication was successfully tested again after recovery.
 
-\### Service and Self-Healing
+### 3. NodePort
 
+Created a NodePort Service using port `30080`.
 
+Accessed NGINX from my Windows browser through Minikube's service forwarding.
 
-Manually deleted one of the NGINX Pods to observe how networking behaves when a Pod is replaced.
+```powershell
+minikube service web-nodeport --url
+```
 
+### 4. LoadBalancer
 
+Created a LoadBalancer Service and tested local external access using:
 
-\- Old Pod IP: 10.244.0.5
+```powershell
+minikube tunnel
+```
 
-\- New Pod IP: 10.244.0.7
+Successfully accessed NGINX at `http://127.0.0.1:8080`.
 
-\- Service IP remained unchanged.
+## Service Comparison
 
-\- Communication was successfully tested again after recovery.
+| Type | Purpose |
+|---|---|
+| ClusterIP | Internal cluster communication |
+| NodePort | Access through a node port |
+| LoadBalancer | External access through a load balancer |
 
+## Key Commands
 
+```powershell
+kubectl get pods -o wide
+kubectl get pods --show-labels
+kubectl get services
+kubectl describe service web-service
+kubectl apply -f clusterip.yaml
+kubectl apply -f nodeport.yaml
+kubectl apply -f loadbalancer.yaml
+```
 
-\### NodePort
+## Files
 
+- `clusterip.yaml`
+- `nodeport.yaml`
+- `loadbalancer.yaml`
 
+## What I Learned
 
-Created a NodePort Service using port 30080. Accessed the NGINX application from my Windows browser using Minikube's service forwarding.
+- Services provide stable network endpoints.
+- Service selectors must match Pod labels.
+- Pod IP addresses can change during replacement.
+- Multiple Services can target the same Pods.
+- Applications can be accessed from outside the cluster.
 
+## Notes
 
+Reused the NGINX Deployment from Day 2.
 
-\### LoadBalancer
-
-
-
-Created a LoadBalancer Service and used `minikube tunnel` to simulate external access in a local Kubernetes environment.
-
-
-
-Successfully accessed NGINX through `127.0.0.1:8080`.
-
-
-
-\## Commands Used
-
-
-
-\- `kubectl get pods -o wide`
-
-\- `kubectl get pods --show-labels`
-
-\- `kubectl get services`
-
-\- `kubectl describe service web-service`
-
-\- `kubectl apply -f clusterip.yaml`
-
-\- `kubectl apply -f nodeport.yaml`
-
-\- `kubectl apply -f loadbalancer.yaml`
-
-\- `kubectl delete pod`
-
-\- `minikube service web-nodeport --url`
-
-\- `minikube tunnel`
-
-
-
-\## Key Takeaways
-
-
-
-\- Services provide stable network endpoints even when Pod IP addresses change.
-
-\- Service selectors must match Pod labels.
-
-\- Multiple Services can access the same set of Pods.
-
-\- ClusterIP is mainly for internal communication.
-
-\- NodePort exposes an application through a node port.
-
-\- LoadBalancer provides an external network endpoint.
-
-
-
-The LoadBalancer experiment was performed locally using Minikube, not on a cloud platform.
-
+The LoadBalancer experiment was performed locally using Minikube rather than a cloud provider.
