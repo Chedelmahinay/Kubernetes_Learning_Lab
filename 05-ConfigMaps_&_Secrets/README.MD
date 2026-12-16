@@ -1,4 +1,4 @@
-# 06 - ConfigMaps and Secrets
+# 05 - ConfigMaps and Secrets
 
 ## Objective
 
