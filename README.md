@@ -26,7 +26,7 @@ My end goal is to apply this in IoT projects and gain skills+experience in deplo
 |03|Deployments|Completed|
 |04|Services and Networking|Completed|
 |05|Scaling and Self-Healing|Completed|
-|06|ConfigMaps and Secrets|Planned|
+|06|ConfigMaps and Secrets|Completed|
 |07|Persistent Storage|Planned|
 |08|Rolling Updates and Rollbacks|Planned|
 |09|Health Checks|Planned|

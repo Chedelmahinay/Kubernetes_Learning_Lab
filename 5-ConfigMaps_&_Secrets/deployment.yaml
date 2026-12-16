@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: sensor-app
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: sensor-app
+
+  template:
+    metadata:
+      labels:
+        app: sensor-app
+
+    spec:
+      containers:
+        - name: sensor-monitor
+          image: busybox:1.36
+
+          command: ["/bin/sh", "-c"]
+
+          args:
+            - |
+              while true; do
+                echo "Application: $APP_NAME"
+                echo "Sampling interval: $SAMPLING_INTERVAL seconds"
+                echo "Temperature threshold: $TEMPERATURE_THRESHOLD"
+                echo "Log level: $LOG_LEVEL"
+                sleep "$SAMPLING_INTERVAL"
+              done
+
+          envFrom:
+            - configMapRef:
+                name: sensor-config
+            - secretRef:
+                name: sensor-secret

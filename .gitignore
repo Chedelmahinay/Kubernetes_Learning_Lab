@@ -1,0 +1,10 @@
+# Credentials
+secret.yaml
+secrets.yaml
+.env
+kubeconfig
+
+# Local files
+.vscode/
+*.log
+*.tmp

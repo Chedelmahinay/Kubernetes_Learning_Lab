@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: sensor-config
+
+data:
+  APP_NAME: "Greenhouse Monitor"
+  SAMPLING_INTERVAL: "15"
+  TEMPERATURE_THRESHOLD: "40"
+  LOG_LEVEL: "DEBUG"
