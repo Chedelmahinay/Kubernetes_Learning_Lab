@@ -2,29 +2,43 @@
 
 
 
-In this lab, I experimented with three types of Kubernetes probes using BusyBox containers in Minikube.
+Practiced Kubernetes health checks using BusyBox containers in Minikube.
 
 
 
-\## Experiments
+\## Liveness Probe
 
 
 
-\### Liveness Probe
+\- Simulated a container failure by deleting a health check file.
 
-Deleted a file inside the container to simulate a failure. Kubernetes detected the failed health checks and automatically restarted the container.
+\- Observed Kubernetes automatically restarting the container.
 
-
-
-\### Readiness Probe
-
-Manually removed and recreated a file to observe changes in container readiness. The container remained running without restarting.
+\- Restart count increased from 0 to 1.
 
 
 
-\### Startup Probe
+\## Readiness Probe
 
-Simulated a slow-starting application using a 20-second delay. The startup probe allowed initialization to complete before enabling the liveness probe.
+
+
+\- Removed a file to simulate an application becoming unavailable.
+
+\- Observed readiness changing from 1/1 to 0/1.
+
+\- Restored readiness without restarting the container.
+
+
+
+\## Startup Probe
+
+
+
+\- Simulated a slow application startup using a 20-second delay.
+
+\- Observed the container becoming ready without restarting.
+
+\- Learned how startup probes prevent premature liveness checks.
 
 
 
@@ -32,13 +46,11 @@ Simulated a slow-starting application using a 20-second delay. The startup probe
 
 
 
-\- How Kubernetes monitors container health.
+\- Configuring Kubernetes health probes.
 
-\- How automatic container recovery works.
+\- Monitoring container status and restart counts.
 
-\- The difference between a running and ready container.
+\- Understanding automatic container recovery.
 
-\- How to handle applications with longer initialization times.
-
-\- How to configure probe intervals and failure thresholds.
+\- Differentiating liveness, readiness, and startup probes.
 
